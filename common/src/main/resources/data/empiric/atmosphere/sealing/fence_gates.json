@@ -1,0 +1,14 @@
+{
+  "blocks": [
+    "#minecraft:fence_gates"
+  ],
+  "permeability": 0.8,
+  "states": [
+    {
+      "when": {
+        "open": "true"
+      },
+      "permeability": 1.0
+    }
+  ]
+}

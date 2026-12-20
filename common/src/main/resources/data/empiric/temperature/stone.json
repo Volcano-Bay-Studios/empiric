@@ -1,0 +1,14 @@
+{
+  "blocks": [
+    "#minecraft:base_stone_overworld",
+    "#minecraft:base_stone_nether",
+    "minecraft:cobblestone",
+    "minecraft:stone_bricks",
+    "minecraft:smooth_stone",
+    "minecraft:bricks"
+  ],
+  "conductivity": 2.5,
+  "density": 2600,
+  "specificHeat": 790,
+  "emissivity": 0.9
+}

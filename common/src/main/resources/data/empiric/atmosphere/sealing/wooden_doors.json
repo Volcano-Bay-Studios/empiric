@@ -1,0 +1,15 @@
+{
+  "blocks": [
+    "#minecraft:wooden_doors",
+    "#minecraft:wooden_trapdoors"
+  ],
+  "permeability": 0.02,
+  "states": [
+    {
+      "when": {
+        "open": "true"
+      },
+      "permeability": 1.0
+    }
+  ]
+}

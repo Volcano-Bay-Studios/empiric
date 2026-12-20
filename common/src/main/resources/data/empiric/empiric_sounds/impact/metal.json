@@ -1,0 +1,132 @@
+{
+  "inputs": {
+    "mass": {
+      "min": 0.1,
+      "max": 100,
+      "default": 1,
+      "unit": "kg",
+      "smoothing": 0.001
+    },
+    "force": {
+      "min": 0,
+      "max": 1,
+      "default": 0.7,
+      "smoothing": 0.001
+    },
+    "damping": {
+      "min": 0.5,
+      "max": 4,
+      "default": 1,
+      "smoothing": 0.01
+    }
+  },
+  "nodes": {
+    "burst": {
+      "type": "empiric:envelope",
+      "points": [
+        [
+          0.0004,
+          1
+        ],
+        [
+          0.0015,
+          0
+        ]
+      ]
+    },
+    "excite": {
+      "type": "empiric:white_noise",
+      "amplitude": "burst"
+    },
+    "brightness": {
+      "type": "empiric:map",
+      "in": "$force",
+      "out_min": 2100.0,
+      "out_max": 14000
+    },
+    "strike": {
+      "type": "empiric:biquad",
+      "mode": "lowpass",
+      "in": "excite",
+      "frequency": "brightness"
+    },
+    "hit": {
+      "type": "empiric:multiply",
+      "a": "strike",
+      "b": "$force"
+    },
+    "pitch": {
+      "type": "empiric:power",
+      "in": "$mass",
+      "exponent": -0.333
+    },
+    "body": {
+      "type": "empiric:modal_bank",
+      "in": "hit",
+      "pitch": "pitch",
+      "damping": "$damping",
+      "frequency": 380,
+      "count": 48,
+      "stretch": 1.5,
+      "spread": 0.06,
+      "decay": 0.28,
+      "high_damping": 0.25,
+      "rolloff": 0.55
+    },
+    "click_envelope": {
+      "type": "empiric:envelope",
+      "points": [
+        [
+          0.0002,
+          1
+        ],
+        [
+          0.004,
+          0
+        ]
+      ]
+    },
+    "click_noise": {
+      "type": "empiric:white_noise",
+      "amplitude": "click_envelope"
+    },
+    "click_frequency": {
+      "type": "empiric:multiply",
+      "a": "pitch",
+      "b": 6000
+    },
+    "click_band": {
+      "type": "empiric:svf",
+      "in": "click_noise",
+      "frequency": "click_frequency",
+      "q": 0.8
+    },
+    "click_level": {
+      "type": "empiric:multiply",
+      "a": "click_band.band",
+      "b": "$force"
+    },
+    "click": {
+      "type": "empiric:multiply",
+      "a": "click_level",
+      "b": 0.4
+    },
+    "mix": {
+      "type": "empiric:add",
+      "a": "body",
+      "b": "click"
+    },
+    "scaled": {
+      "type": "empiric:multiply",
+      "a": "mix",
+      "b": 0.7458
+    },
+    "output": {
+      "type": "empiric:waveshaper",
+      "in": "scaled",
+      "drive": 1
+    }
+  },
+  "output": "output",
+  "tail": 0.75
+}

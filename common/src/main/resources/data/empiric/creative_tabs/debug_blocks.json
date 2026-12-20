@@ -1,0 +1,16 @@
+{
+  "tab": "minecraft:op_blocks",
+  "items": [
+    "empiric:debug_fan",
+    "empiric:debug_jet",
+    "empiric:debug_tracer",
+    "empiric:debug_source",
+    "empiric:debug_void",
+    "empiric:debug_vent",
+    "empiric:debug_pipe",
+    "empiric:debug_console",
+    "empiric:debug_card",
+    "empiric:debug_shelf",
+    "empiric:debug_fire"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "host": {
+    "block": {
+      "model": "empiric:block/debug_void",
+      "hardness": 1.0,
+      "screen": "empiric:debug_void_screen"
+    },
+    "item": {
+      "name": "block.empiric.debug_void",
+      "description": [
+        "block.empiric.debug_void.desc",
+        "block.empiric.debug.configure"
+      ]
+    }
+  },
+  "modules": {
+    "empiric:debug_void_module": {}
+  }
+}

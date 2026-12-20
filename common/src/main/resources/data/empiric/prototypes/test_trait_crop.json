@@ -1,0 +1,17 @@
+{
+  "host": {
+    "block": {
+      "appearance": "minecraft:wheat",
+      "hardness": 1.0
+    },
+    "item": {
+      "name": "Test trait crop"
+    }
+  },
+  "modules": {
+    "empiric:test_block_hooks": {},
+    "empiric:crop": {
+      "min_light": 0
+    }
+  }
+}

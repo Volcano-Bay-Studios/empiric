@@ -1,0 +1,51 @@
+{
+  "host": {
+    "part": {
+      "size": [
+        6,
+        3,
+        6
+      ],
+      "particles": "minecraft:oak_planks"
+    },
+    "item": {
+      "name": "Test data part",
+      "stack": 8
+    }
+  },
+  "modules": {
+    "empiric:test_block_hooks": {},
+    "empiric:support": {
+      "top": 3
+    },
+    "empiric:solid": {},
+    "empiric:slots": {
+      "slots": [
+        {
+          "id": "tray",
+          "kind": "bay",
+          "x": 1,
+          "y": 1,
+          "z": 1,
+          "width": 4,
+          "height": 2,
+          "depth": 4,
+          "accepts": [
+            "#minecraft:planks",
+            "empiric:test_data_part"
+          ],
+          "hold": "latched",
+          "capacity": 0
+        },
+        {
+          "id": "rack",
+          "kind": "bay",
+          "width": 4,
+          "height": 8,
+          "depth": 4,
+          "unit_height": 2
+        }
+      ]
+    }
+  }
+}

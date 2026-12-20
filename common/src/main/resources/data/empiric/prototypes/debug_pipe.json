@@ -1,0 +1,21 @@
+{
+  "host": {
+    "block": {
+      "model": "empiric:block/debug_pipe",
+      "hardness": 1.0
+    },
+    "item": {
+      "name": "block.empiric.debug_pipe",
+      "description": [
+        "block.empiric.debug_pipe.desc"
+      ]
+    }
+  },
+  "modules": {
+    "empiric:network_member": {
+      "networks": [
+        "empiric:volume"
+      ]
+    }
+  }
+}

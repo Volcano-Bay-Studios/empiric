@@ -1,0 +1,18 @@
+{
+  "host": {
+    "block": {
+      "appearance": "minecraft:heavy_weighted_pressure_plate",
+      "hardness": 1.0
+    },
+    "item": {
+      "name": "Test trait weighted plate"
+    }
+  },
+  "modules": {
+    "empiric:test_block_hooks": {},
+    "empiric:pressure_plate": {
+      "sensitivity": "weighted",
+      "max_weight": 2
+    }
+  }
+}

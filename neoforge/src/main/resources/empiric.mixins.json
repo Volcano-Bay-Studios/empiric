@@ -1,0 +1,16 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "xyz.volcanobay.empiric.neoforge.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "ConfigurationInitializationMixin",
+    "DataBlockBedMixin"
+  ],
+  "client": [
+    "ClientConfigurationListenerMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "blocks": [
+    "minecraft:glass",
+    "minecraft:glass_pane",
+    "minecraft:tinted_glass"
+  ],
+  "permeability": 0.0,
+  "maxPressureDiffKpa": 50
+}

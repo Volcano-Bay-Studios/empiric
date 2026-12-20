@@ -1,0 +1,25 @@
+{
+  "host": {
+    "block": {
+      "appearance": "minecraft:iron_block",
+      "hardness": 2.0,
+      "light": 9,
+      "facing": true,
+      "redstone": true,
+      "comparator": true
+    },
+    "item": {
+      "name": "Test data block",
+      "stack": 16
+    }
+  },
+  "modules": {
+    "empiric:test_block_hooks": {},
+    "empiric:network_member": {
+      "networks": [
+        "empiric:test_pipes"
+      ],
+      "memberClass": 3
+    }
+  }
+}

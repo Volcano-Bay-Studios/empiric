@@ -1,0 +1,19 @@
+{
+  "host": {
+    "block": {
+      "model": "empiric:block/debug_source",
+      "hardness": 1.0,
+      "screen": "empiric:debug_source_screen"
+    },
+    "item": {
+      "name": "block.empiric.debug_source",
+      "description": [
+        "block.empiric.debug_source.desc",
+        "block.empiric.debug.configure"
+      ]
+    }
+  },
+  "modules": {
+    "empiric:debug_source_module": {}
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "host": {
+    "entity": {"width": 0.4, "height": 0.8, "appearance": "minecraft:iron_block"},
+    "item": {"name": "Test data entity"}
+  },
+  "modules": {"empiric:test_entity_hooks": {}}
+}

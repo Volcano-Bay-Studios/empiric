@@ -1,0 +1,18 @@
+{
+  "host": {
+    "block": {
+      "appearance": "minecraft:iron_block"
+    },
+    "item": {
+      "name": "Test data thing block"
+    }
+  },
+  "modules": {
+    "empiric:test_block_hooks": {},
+    "empiric:slots": {
+      "slots": [
+        {"id": "seat", "kind": "socket", "x": 8, "y": 16, "z": 8, "pitch": 90, "accepts": ["empiric:test_thing_card"]}
+      ]
+    }
+  }
+}

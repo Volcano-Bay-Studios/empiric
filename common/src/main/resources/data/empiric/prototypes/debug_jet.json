@@ -1,0 +1,20 @@
+{
+  "host": {
+    "block": {
+      "model": "empiric:block/debug_jet",
+      "hardness": 1.0,
+      "facing": true,
+      "screen": "empiric:debug_jet_screen"
+    },
+    "item": {
+      "name": "block.empiric.debug_jet",
+      "description": [
+        "block.empiric.debug_jet.desc",
+        "block.empiric.debug.configure"
+      ]
+    }
+  },
+  "modules": {
+    "empiric:debug_jet_module": {}
+  }
+}

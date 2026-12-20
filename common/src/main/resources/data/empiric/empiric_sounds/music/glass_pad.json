@@ -1,0 +1,74 @@
+{
+  "inputs": {
+    "frequency": {
+      "min": 20,
+      "max": 8000,
+      "default": 440
+    },
+    "velocity": {
+      "min": 0,
+      "max": 1,
+      "default": 0.7
+    }
+  },
+  "nodes": {
+    "n0": {
+      "type": "empiric:adsr",
+      "attack": 0.6,
+      "decay": 0.4,
+      "sustain": 0.8,
+      "release": 1.2
+    },
+    "n1": {
+      "type": "empiric:multiply",
+      "a": "n0",
+      "b": "$velocity"
+    },
+    "n2": {
+      "type": "empiric:fm",
+      "frequency": "$frequency",
+      "ratio": 2.01,
+      "index": 0.7,
+      "amplitude": "n1"
+    },
+    "n3": {
+      "type": "empiric:multiply",
+      "a": "$frequency",
+      "b": 3.01
+    },
+    "n4": {
+      "type": "empiric:adsr",
+      "attack": 0.9,
+      "decay": 0.4,
+      "sustain": 0.7,
+      "release": 1.2
+    },
+    "n5": {
+      "type": "empiric:multiply",
+      "a": "n4",
+      "b": "$velocity"
+    },
+    "n6": {
+      "type": "empiric:multiply",
+      "a": "n5",
+      "b": 0.14
+    },
+    "n7": {
+      "type": "empiric:sine",
+      "frequency": "n3",
+      "amplitude": "n6"
+    },
+    "n8": {
+      "type": "empiric:add",
+      "a": "n2",
+      "b": "n7"
+    },
+    "n9": {
+      "type": "empiric:multiply",
+      "a": "n8",
+      "b": 0.3527
+    }
+  },
+  "output": "n9",
+  "tail": 1.25
+}

@@ -1,0 +1,40 @@
+{
+  "inputs": {
+    "frequency": {
+      "min": 20,
+      "max": 8000,
+      "default": 440
+    },
+    "velocity": {
+      "min": 0,
+      "max": 1,
+      "default": 0.7
+    }
+  },
+  "nodes": {
+    "n0": {
+      "type": "empiric:adsr",
+      "attack": 0.004,
+      "decay": 0.1,
+      "sustain": 0.9,
+      "release": 0.07
+    },
+    "n1": {
+      "type": "empiric:multiply",
+      "a": "n0",
+      "b": "$velocity"
+    },
+    "n2": {
+      "type": "empiric:sine",
+      "frequency": "$frequency",
+      "amplitude": "n1"
+    },
+    "n3": {
+      "type": "empiric:multiply",
+      "a": "n2",
+      "b": 0.3202
+    }
+  },
+  "output": "n3",
+  "tail": 0.1
+}

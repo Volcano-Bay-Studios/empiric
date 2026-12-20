@@ -1,0 +1,155 @@
+package xyz.volcanobay.empiric.client.model;
+
+import com.google.gson.JsonArray;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
+import net.minecraft.client.renderer.block.model.*;
+import net.minecraft.client.renderer.texture.TextureAtlasSprite;
+import net.minecraft.client.resources.model.BlockModelRotation;
+import net.minecraft.client.resources.model.Material;
+import net.minecraft.client.resources.model.UnbakedModel;
+import net.minecraft.core.Direction;
+import net.minecraft.core.Vec3i;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.packs.resources.ResourceManager;
+import net.minecraft.util.GsonHelper;
+import org.joml.Vector3f;
+import xyz.volcanobay.empiric.api.model.GeometryElement;
+import xyz.volcanobay.empiric.model.ModelFace;
+import xyz.volcanobay.empiric.model.ParsedGeometry;
+import xyz.volcanobay.empiric.model.ModelGroups;
+import xyz.volcanobay.empiric.model.ModelRenderKind;
+import xyz.volcanobay.empiric.model.ModelVertex;
+
+import java.io.IOException;
+import java.util.*;
+import java.util.function.Function;
+
+/**
+ * Reads a JSON block model into geometry with vanilla's own parsing and quad baking, so parents, texture references,
+ * element rotation and UVs behave as they do for blocks.
+ * <p>
+ * Part names, groups and the render kind come from the JSON itself. The render kind defaults to cutout.
+ * <p>
+ * Tint indices are ignored.
+ */
+final class JsonModelLoader {
+
+    private static final FaceBakery FACE_BAKERY = new FaceBakery();
+    private static final int MAX_PARENT_DEPTH = 32;
+
+    private JsonModelLoader() {
+    }
+
+    private record Source(BlockModel model, JsonObject json) {
+    }
+
+    static ParsedModel load(ResourceManager manager, Function<ResourceLocation, TextureAtlasSprite> sprites, ResourceLocation id) throws IOException {
+        Map<ResourceLocation, Source> sources = new HashMap<>();
+        Source root = source(manager, sources, id);
+        root.model().resolveParents(location -> resolve(manager, sources, location));
+        ModelRenderKind kind = renderKind(manager, sources, root);
+        List<BlockElement> elements = root.model().getElements();
+        ModelGroups.Layout layout = ModelGroups.parse(owner(manager, sources, root).json(), elements.size());
+        String[] names = layout.names();
+        Map<String, List<ModelFace>> parts = new LinkedHashMap<>();
+        Map<String, List<ParsedModel.FaceSource>> faceSourcesByPart = new LinkedHashMap<>();
+        List<GeometryElement> boxes = new ArrayList<>();
+        for (int i = 0; i < elements.size(); i++) {
+            BlockElement element = elements.get(i);
+            List<ModelFace> faces = parts.computeIfAbsent(names[i], name -> new ArrayList<>());
+            List<ParsedModel.FaceSource> faceSources = faceSourcesByPart.computeIfAbsent(names[i], name -> new ArrayList<>());
+            boxes.add(box(i, names[i], element));
+            for (Map.Entry<Direction, BlockElementFace> entry : element.faces.entrySet()) {
+                BlockElementFace face = entry.getValue();
+                Material material = root.model().getMaterial(face.texture());
+                TextureAtlasSprite sprite = sprites.apply(material.texture());
+                BakedQuad quad = FACE_BAKERY.bakeQuad(element.from, element.to, face, sprite, entry.getKey(), BlockModelRotation.X0_Y0, element.rotation, element.shade);
+                faces.add(face(quad, material.texture(), kind));
+                faceSources.add(new ParsedModel.FaceSource(i, entry.getKey().getName(), face.cullForDirection() == null ? null : face.cullForDirection().getName()));
+            }
+        }
+        parts.values().removeIf(List::isEmpty);
+        faceSourcesByPart.values().removeIf(List::isEmpty);
+        return new ParsedModel(new ParsedGeometry(parts, layout.groups()), faceSourcesByPart, boxes);
+    }
+
+    private static GeometryElement box(int index, String group, BlockElement element) {
+        GeometryElement.Rotation rotation = null;
+        if (element.rotation != null) {
+            rotation = new GeometryElement.Rotation(new Vector3f(element.rotation.origin()).mul(16), element.rotation.axis().getName(), element.rotation.angle(), element.rotation.rescale());
+        }
+        return new GeometryElement(index, group, new Vector3f(element.from), new Vector3f(element.to), rotation, element.shade);
+    }
+
+    private static ModelFace face(BakedQuad quad, ResourceLocation texture, ModelRenderKind kind) {
+        int[] data = quad.getVertices();
+        Vec3i direction = quad.getDirection().getNormal();
+        List<ModelVertex> vertices = new ArrayList<>(4);
+        for (int i = 0; i < 4; i++) {
+            int offset = i * FaceBakery.VERTEX_INT_SIZE;
+            vertices.add(new ModelVertex(
+                    new Vector3f(Float.intBitsToFloat(data[offset]), Float.intBitsToFloat(data[offset + 1]), Float.intBitsToFloat(data[offset + 2])),
+                    new Vector3f(direction.getX(), direction.getY(), direction.getZ()),
+                    Float.intBitsToFloat(data[offset + FaceBakery.UV_INDEX]),
+                    Float.intBitsToFloat(data[offset + FaceBakery.UV_INDEX + 1])));
+        }
+        return new ModelFace(vertices, texture, true, kind, quad.isShade());
+    }
+
+    private static UnbakedModel resolve(ResourceManager manager, Map<ResourceLocation, Source> sources, ResourceLocation location) {
+        try {
+            return source(manager, sources, location).model();
+        } catch (IOException | RuntimeException e) {
+            return null;
+        }
+    }
+
+    private static Source source(ResourceManager manager, Map<ResourceLocation, Source> sources, ResourceLocation id) throws IOException {
+        Source cached = sources.get(id);
+        if (cached != null) {
+            return cached;
+        }
+        Source source;
+        if (id.getPath().startsWith("builtin/")) {
+            source = new Source(BlockModel.fromString("{}"), new JsonObject());
+        } else {
+            String text = ModelLoader.read(manager, id.withPath(path -> "models/" + path + ".json"));
+            source = new Source(BlockModel.fromString(text), JsonParser.parseString(text).getAsJsonObject());
+        }
+        sources.put(id, source);
+        return source;
+    }
+
+    private static ResourceLocation parent(Source source) {
+        String parent = GsonHelper.getAsString(source.json(), "parent", "");
+        return parent.isEmpty() ? null : ResourceLocation.parse(parent);
+    }
+
+    private static ModelRenderKind renderKind(ResourceManager manager, Map<ResourceLocation, Source> sources, Source root) throws IOException {
+        Source current = root;
+        for (int depth = 0; depth < MAX_PARENT_DEPTH && current != null; depth++) {
+            if (current.json().has("render_type")) {
+                return ModelRenderKind.fromName(GsonHelper.getAsString(current.json(), "render_type"), ModelRenderKind.CUTOUT);
+            }
+            ResourceLocation parent = parent(current);
+            current = parent != null ? source(manager, sources, parent) : null;
+        }
+        return ModelRenderKind.CUTOUT;
+    }
+
+    /**
+     * The model in the parent chain that has the elements. Only its names and groups count.
+     */
+    private static Source owner(ResourceManager manager, Map<ResourceLocation, Source> sources, Source root) throws IOException {
+        Source current = root;
+        for (int depth = 0; depth < MAX_PARENT_DEPTH; depth++) {
+            ResourceLocation parent = parent(current);
+            if (!GsonHelper.getAsJsonArray(current.json(), "elements", new JsonArray()).isEmpty() || parent == null) {
+                return current;
+            }
+            current = source(manager, sources, parent);
+        }
+        return current;
+    }
+}

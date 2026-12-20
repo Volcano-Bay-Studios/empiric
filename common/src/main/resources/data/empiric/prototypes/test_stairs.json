@@ -1,0 +1,15 @@
+{
+  "host": {
+    "block": {
+      "appearance": "minecraft:stone",
+      "hardness": 1.0
+    },
+    "item": {
+      "name": "Test stairs"
+    }
+  },
+  "modules": {
+    "empiric:test_block_hooks": {},
+    "empiric:stairs": {}
+  }
+}

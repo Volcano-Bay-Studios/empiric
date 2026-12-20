@@ -1,0 +1,17 @@
+{
+  "host": {
+    "block": {
+      "appearance": "minecraft:sand",
+      "hardness": 1.0
+    },
+    "item": {
+      "name": "Test trait falling"
+    }
+  },
+  "modules": {
+    "empiric:test_block_hooks": {},
+    "empiric:falling": {
+      "land_sound": "minecraft:block.sand.place"
+    }
+  }
+}

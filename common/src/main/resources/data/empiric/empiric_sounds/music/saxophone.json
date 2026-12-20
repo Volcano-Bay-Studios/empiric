@@ -1,0 +1,79 @@
+{
+  "inputs": {
+    "frequency": {
+      "min": 20,
+      "max": 8000,
+      "default": 440
+    },
+    "velocity": {
+      "min": 0,
+      "max": 1,
+      "default": 0.7
+    }
+  },
+  "nodes": {
+    "n0": {
+      "type": "empiric:sine",
+      "frequency": 5,
+      "amplitude": 0.005
+    },
+    "n1": {
+      "type": "empiric:add",
+      "a": 1,
+      "b": "n0"
+    },
+    "n2": {
+      "type": "empiric:multiply",
+      "a": "$frequency",
+      "b": "n1"
+    },
+    "n3": {
+      "type": "empiric:adsr",
+      "attack": 0.03,
+      "decay": 0.08,
+      "sustain": 0.8,
+      "release": 0.08
+    },
+    "n4": {
+      "type": "empiric:multiply",
+      "a": "n3",
+      "b": "$velocity"
+    },
+    "n5": {
+      "type": "empiric:saw",
+      "frequency": "n2",
+      "amplitude": "n4"
+    },
+    "n6": {
+      "type": "empiric:multiply",
+      "a": "$frequency",
+      "b": 5
+    },
+    "n7": {
+      "type": "empiric:clamp",
+      "in": "n6",
+      "min": 40,
+      "max": 16000
+    },
+    "n8": {
+      "type": "empiric:biquad",
+      "in": "n5",
+      "frequency": "n7",
+      "q": 1.1,
+      "mode": "lowpass"
+    },
+    "n9": {
+      "type": "empiric:waveshaper",
+      "in": "n8",
+      "drive": 1.8,
+      "mix": 0.4
+    },
+    "n10": {
+      "type": "empiric:multiply",
+      "a": "n9",
+      "b": 0.2813
+    }
+  },
+  "output": "n10",
+  "tail": 0.13
+}

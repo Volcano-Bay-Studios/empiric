@@ -1,0 +1,28 @@
+{
+  "host": {
+    "block": {
+      "appearance": "minecraft:iron_block",
+      "hardness": 1.0,
+      "facing": true
+    },
+    "item": {
+      "name": "Test cells block"
+    }
+  },
+  "modules": {
+    "empiric:test_block_hooks": {},
+    "empiric:multiblock": {
+      "cells": [[0, 1, 0], [1, 0, 0], [1, 1, 0]]
+    },
+    "empiric:state_shapes": {
+      "states": [
+        {"when": {"cell": "1"}, "shape": [[0, 0, 0, 16, 8, 16]]}
+      ]
+    },
+    "empiric:slots": {
+      "slots": [
+        {"id": "seat", "kind": "socket", "x": 8, "y": 16, "z": 8, "pitch": 90, "accepts": ["empiric:test_thing_card"]}
+      ]
+    }
+  }
+}

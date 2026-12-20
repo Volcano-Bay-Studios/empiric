@@ -1,0 +1,242 @@
+{
+  "inputs": {
+    "frequency": {
+      "min": 20,
+      "max": 8000,
+      "default": 440,
+      "smoothing": 0.015
+    },
+    "velocity": {
+      "min": 0,
+      "max": 1,
+      "default": 0.7,
+      "smoothing": 0.08
+    }
+  },
+  "nodes": {
+    "gate_speed": {
+      "type": "empiric:adsr",
+      "attack": 0.09,
+      "decay": 0.3,
+      "sustain": 0.85,
+      "release": 0.07
+    },
+    "gate_force": {
+      "type": "empiric:adsr",
+      "attack": 0.006,
+      "decay": 0.14,
+      "sustain": 0.82,
+      "release": 0.05
+    },
+    "force_level": {
+      "type": "empiric:map",
+      "in": "$velocity",
+      "in_min": 0,
+      "in_max": 1,
+      "out_min": 0.38,
+      "out_max": 0.78
+    },
+    "swell_env": {
+      "type": "empiric:adsr",
+      "attack": 1.6,
+      "decay": 0.0,
+      "sustain": 1,
+      "release": 0.07
+    },
+    "swell": {
+      "type": "empiric:map",
+      "in": "swell_env",
+      "in_min": 0,
+      "in_max": 1,
+      "out_min": 0.88,
+      "out_max": 1.0
+    },
+    "dynamic": {
+      "type": "empiric:map",
+      "in": "$velocity",
+      "in_min": 0,
+      "in_max": 1,
+      "out_min": 0.3,
+      "out_max": 1.0
+    },
+    "bow_drift": {
+      "type": "empiric:wander",
+      "rate": 2.5,
+      "amount": 0.06
+    },
+    "bow_wobble": {
+      "type": "empiric:add",
+      "a": 1,
+      "b": "bow_drift"
+    },
+    "speed_a": {
+      "type": "empiric:multiply",
+      "a": "gate_speed",
+      "b": "swell"
+    },
+    "speed_b": {
+      "type": "empiric:multiply",
+      "a": "speed_a",
+      "b": "dynamic"
+    },
+    "stroke_rate": {
+      "type": "empiric:add",
+      "a": 13,
+      "b": "stroke_drift"
+    },
+    "stroke_drift": {
+      "type": "empiric:wander",
+      "rate": 1.2,
+      "amount": 1.5
+    },
+    "stroke": {
+      "type": "empiric:sine",
+      "frequency": "stroke_rate",
+      "amplitude": 0.45
+    },
+    "strokes": {
+      "type": "empiric:add",
+      "a": 0.55,
+      "b": "stroke"
+    },
+    "speed_c": {
+      "type": "empiric:multiply",
+      "a": "speed_b",
+      "b": "strokes"
+    },
+    "speed": {
+      "type": "empiric:multiply",
+      "a": "speed_c",
+      "b": "bow_wobble"
+    },
+    "pressure_drift": {
+      "type": "empiric:wander",
+      "rate": 1.8,
+      "amount": 0.08
+    },
+    "pressure_wobble": {
+      "type": "empiric:add",
+      "a": 1,
+      "b": "pressure_drift"
+    },
+    "force_a": {
+      "type": "empiric:multiply",
+      "a": "gate_force",
+      "b": "force_level"
+    },
+    "force": {
+      "type": "empiric:multiply",
+      "a": "force_a",
+      "b": "pressure_wobble"
+    },
+    "brightness": {
+      "type": "empiric:map",
+      "in": "$velocity",
+      "in_min": 0,
+      "in_max": 1,
+      "out_min": 0.5,
+      "out_max": 0.85
+    },
+    "tuning_note": {
+      "type": "empiric:wander",
+      "rate": 0,
+      "amount": 0.0018
+    },
+    "tuning_drift": {
+      "type": "empiric:wander",
+      "rate": 1.5,
+      "amount": 0.0012
+    },
+    "tuning": {
+      "type": "empiric:add",
+      "a": "tuning_note",
+      "b": "tuning_drift"
+    },
+    "bend": {
+      "type": "empiric:add",
+      "a": 1,
+      "b": "tuning"
+    },
+    "pitch": {
+      "type": "empiric:multiply",
+      "a": "$frequency",
+      "b": "bend"
+    },
+    "string": {
+      "type": "empiric:bowed_string",
+      "frequency": "pitch",
+      "speed": "speed",
+      "force": "force",
+      "position": 0.1,
+      "decay": 1.2,
+      "brightness": "brightness",
+      "noise": 0.05,
+      "stiffness": 0.15,
+      "roughness": 0.5
+    },
+    "clean": {
+      "type": "empiric:biquad",
+      "in": "string",
+      "frequency": 55,
+      "q": 0.6,
+      "mode": "highpass"
+    },
+    "body": {
+      "type": "empiric:body",
+      "in": "clean",
+      "modes": [
+        {
+          "frequency": 100,
+          "decay": 0.35,
+          "gain": 0.36000000000000004
+        },
+        {
+          "frequency": 150,
+          "decay": 0.4,
+          "gain": -0.13999999999999999
+        },
+        {
+          "frequency": 175,
+          "decay": 0.35,
+          "gain": 0.4
+        },
+        {
+          "frequency": 205,
+          "decay": 0.3,
+          "gain": -0.4
+        },
+        {
+          "frequency": 260,
+          "decay": 0.25,
+          "gain": 0.24
+        }
+      ],
+      "count": 350,
+      "low": 300,
+      "high": 7000,
+      "q": 25,
+      "hill": 1500,
+      "hill_gain": 5,
+      "hill_width": 0.55,
+      "rolloff": 14,
+      "room": 0.35,
+      "direct": 0.05,
+      "length": 0.25,
+      "seed": 13
+    },
+    "air": {
+      "type": "empiric:biquad",
+      "in": "body",
+      "frequency": 10000,
+      "q": 0.5,
+      "mode": "lowpass"
+    },
+    "out": {
+      "type": "empiric:multiply",
+      "a": "air",
+      "b": 0.2083
+    }
+  },
+  "output": "out",
+  "tail": 0.9
+}

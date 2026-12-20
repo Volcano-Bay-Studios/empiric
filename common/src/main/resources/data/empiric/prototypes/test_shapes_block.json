@@ -1,0 +1,21 @@
+{
+  "host": {
+    "block": {
+      "appearance": "minecraft:stone",
+      "hardness": 1.0,
+      "facing": true
+    },
+    "item": {
+      "name": "Test shapes block"
+    }
+  },
+  "modules": {
+    "empiric:test_block_hooks": {},
+    "empiric:state_shapes": {
+      "states": [
+        {"when": {"lit": "true"}, "shape": [[0, 0, 0, 16, 4, 8]]},
+        {"when": {"lit": "false"}, "shape": [[0, 0, 0, 16, 2, 16]], "collision": []}
+      ]
+    }
+  }
+}

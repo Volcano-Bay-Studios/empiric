@@ -1,0 +1,21 @@
+{
+  "host": {
+    "part": {
+      "size": [
+        3,
+        1,
+        4
+      ],
+      "particles": "minecraft:light_blue_concrete"
+    },
+    "item": {
+      "name": "item.empiric.debug_card",
+      "description": [
+        "item.empiric.debug_card.desc"
+      ]
+    }
+  },
+  "modules": {
+    "empiric:sneak_pickup": {}
+  }
+}

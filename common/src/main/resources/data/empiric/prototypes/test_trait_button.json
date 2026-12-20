@@ -1,0 +1,18 @@
+{
+  "host": {
+    "block": {
+      "appearance": "minecraft:stone_button",
+      "hardness": 1.0
+    },
+    "item": {
+      "name": "Test trait button"
+    }
+  },
+  "modules": {
+    "empiric:test_block_hooks": {},
+    "empiric:button": {
+      "ticks": 3,
+      "arrows": true
+    }
+  }
+}

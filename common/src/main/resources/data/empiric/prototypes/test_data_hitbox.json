@@ -1,0 +1,18 @@
+{
+  "host": {
+    "part": {
+      "size": [8, 4, 8]
+    },
+    "item": {
+      "name": "Test data hitbox part"
+    }
+  },
+  "modules": {
+    "empiric:test_block_hooks": {},
+    "empiric:hitboxes": {
+      "boxes": [
+        {"from": [0, 0, 0], "to": [8, 2, 2], "yaw": 90}
+      ]
+    }
+  }
+}

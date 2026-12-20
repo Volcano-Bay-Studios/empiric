@@ -1,0 +1,15 @@
+{
+  "blocks": [
+    "minecraft:iron_door",
+    "minecraft:iron_trapdoor"
+  ],
+  "permeability": 0.0,
+  "states": [
+    {
+      "when": {
+        "open": "true"
+      },
+      "permeability": 1.0
+    }
+  ]
+}

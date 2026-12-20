@@ -1,0 +1,18 @@
+{
+  "host": {
+    "block": {
+      "appearance": "minecraft:stone",
+      "hardness": 1.0
+    },
+    "item": {
+      "name": "Test trait sign"
+    }
+  },
+  "modules": {
+    "empiric:test_block_hooks": {},
+    "empiric:sign": {
+      "lines": ["Hello", "Second line"],
+      "color": "red"
+    }
+  }
+}

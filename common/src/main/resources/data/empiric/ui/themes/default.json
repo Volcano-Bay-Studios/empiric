@@ -1,0 +1,398 @@
+{
+  "colors": {
+    "text": "#E0E0E0",
+    "text_dim": "#8A8A8A",
+    "panel": "#E0181C20",
+    "panel_border": "#3A4048",
+    "widget": "#2A2F36",
+    "widget_hover": "#353B44",
+    "widget_border": "#4A525C",
+    "accent": "#4651D2",
+    "focus": "#576AD3",
+    "track": "#1A1E22",
+    "knob": "#D0D0D0",
+    "knob_hover": "#919191",
+    "field": "#101214",
+    "selection": "#803D5AA8",
+    "cursor": "#E0E0E0",
+    "scrollbar": "#4A525C",
+    "slot": "#1E2328",
+    "slot_border": "#4A525C",
+    "slot_hover": "#80FFFFFF",
+    "tooltip_line": "#C0FFFFFF",
+    "error": "#FF6666",
+    "header": "#22262C",
+    "menu_bar": "#1B1E23",
+    "guide": "#30353C",
+    "badge": "#3A4048",
+    "inherited": "#9AA3AE",
+    "modified": "#E8B84A"
+  },
+  "sprites": {
+    "icon.folder": {
+      "texture": "empiric:textures/gui/studio_icons.png",
+      "u": 0,
+      "v": 0,
+      "width": 16,
+      "height": 16,
+      "texture_width": 128,
+      "texture_height": 80
+    },
+    "icon.folder_open": {
+      "texture": "empiric:textures/gui/studio_icons.png",
+      "u": 16,
+      "v": 0,
+      "width": 16,
+      "height": 16,
+      "texture_width": 128,
+      "texture_height": 80
+    },
+    "icon.pack_world": {
+      "texture": "empiric:textures/gui/studio_icons.png",
+      "u": 32,
+      "v": 0,
+      "width": 16,
+      "height": 16,
+      "texture_width": 128,
+      "texture_height": 80
+    },
+    "icon.pack_source": {
+      "texture": "empiric:textures/gui/studio_icons.png",
+      "u": 48,
+      "v": 0,
+      "width": 16,
+      "height": 16,
+      "texture_width": 128,
+      "texture_height": 80
+    },
+    "icon.pack_mod": {
+      "texture": "empiric:textures/gui/studio_icons.png",
+      "u": 64,
+      "v": 0,
+      "width": 16,
+      "height": 16,
+      "texture_width": 128,
+      "texture_height": 80
+    },
+    "icon.pack_vanilla": {
+      "texture": "empiric:textures/gui/studio_icons.png",
+      "u": 80,
+      "v": 0,
+      "width": 16,
+      "height": 16,
+      "texture_width": 128,
+      "texture_height": 80
+    },
+    "icon.file_json": {
+      "texture": "empiric:textures/gui/studio_icons.png",
+      "u": 96,
+      "v": 0,
+      "width": 16,
+      "height": 16,
+      "texture_width": 128,
+      "texture_height": 80
+    },
+    "icon.file_png": {
+      "texture": "empiric:textures/gui/studio_icons.png",
+      "u": 112,
+      "v": 0,
+      "width": 16,
+      "height": 16,
+      "texture_width": 128,
+      "texture_height": 80
+    },
+    "icon.file_ogg": {
+      "texture": "empiric:textures/gui/studio_icons.png",
+      "u": 0,
+      "v": 16,
+      "width": 16,
+      "height": 16,
+      "texture_width": 128,
+      "texture_height": 80
+    },
+    "icon.prototype": {
+      "texture": "empiric:textures/gui/studio_icons.png",
+      "u": 16,
+      "v": 16,
+      "width": 16,
+      "height": 16,
+      "texture_width": 128,
+      "texture_height": 80
+    },
+    "icon.chemical": {
+      "texture": "empiric:textures/gui/studio_icons.png",
+      "u": 32,
+      "v": 16,
+      "width": 16,
+      "height": 16,
+      "texture_width": 128,
+      "texture_height": 80
+    },
+    "icon.recipe": {
+      "texture": "empiric:textures/gui/studio_icons.png",
+      "u": 48,
+      "v": 16,
+      "width": 16,
+      "height": 16,
+      "texture_width": 128,
+      "texture_height": 80
+    },
+    "icon.loot": {
+      "texture": "empiric:textures/gui/studio_icons.png",
+      "u": 64,
+      "v": 16,
+      "width": 16,
+      "height": 16,
+      "texture_width": 128,
+      "texture_height": 80
+    },
+    "icon.tag": {
+      "texture": "empiric:textures/gui/studio_icons.png",
+      "u": 80,
+      "v": 16,
+      "width": 16,
+      "height": 16,
+      "texture_width": 128,
+      "texture_height": 80
+    },
+    "icon.advancement": {
+      "texture": "empiric:textures/gui/studio_icons.png",
+      "u": 96,
+      "v": 16,
+      "width": 16,
+      "height": 16,
+      "texture_width": 128,
+      "texture_height": 80
+    },
+    "icon.layout": {
+      "texture": "empiric:textures/gui/studio_icons.png",
+      "u": 112,
+      "v": 16,
+      "width": 16,
+      "height": 16,
+      "texture_width": 128,
+      "texture_height": 80
+    },
+    "icon.save": {
+      "texture": "empiric:textures/gui/studio_icons.png",
+      "u": 0,
+      "v": 32,
+      "width": 16,
+      "height": 16,
+      "texture_width": 128,
+      "texture_height": 80
+    },
+    "icon.undo": {
+      "texture": "empiric:textures/gui/studio_icons.png",
+      "u": 16,
+      "v": 32,
+      "width": 16,
+      "height": 16,
+      "texture_width": 128,
+      "texture_height": 80
+    },
+    "icon.redo": {
+      "texture": "empiric:textures/gui/studio_icons.png",
+      "u": 32,
+      "v": 32,
+      "width": 16,
+      "height": 16,
+      "texture_width": 128,
+      "texture_height": 80
+    },
+    "icon.revert": {
+      "texture": "empiric:textures/gui/studio_icons.png",
+      "u": 48,
+      "v": 32,
+      "width": 16,
+      "height": 16,
+      "texture_width": 128,
+      "texture_height": 80
+    },
+    "icon.code": {
+      "texture": "empiric:textures/gui/studio_icons.png",
+      "u": 64,
+      "v": 32,
+      "width": 16,
+      "height": 16,
+      "texture_width": 128,
+      "texture_height": 80
+    },
+    "icon.form": {
+      "texture": "empiric:textures/gui/studio_icons.png",
+      "u": 80,
+      "v": 32,
+      "width": 16,
+      "height": 16,
+      "texture_width": 128,
+      "texture_height": 80
+    },
+    "icon.play": {
+      "texture": "empiric:textures/gui/studio_icons.png",
+      "u": 96,
+      "v": 32,
+      "width": 16,
+      "height": 16,
+      "texture_width": 128,
+      "texture_height": 80
+    },
+    "icon.delete": {
+      "texture": "empiric:textures/gui/studio_icons.png",
+      "u": 112,
+      "v": 32,
+      "width": 16,
+      "height": 16,
+      "texture_width": 128,
+      "texture_height": 80
+    },
+    "icon.new_file": {
+      "texture": "empiric:textures/gui/studio_icons.png",
+      "u": 0,
+      "v": 48,
+      "width": 16,
+      "height": 16,
+      "texture_width": 128,
+      "texture_height": 80
+    },
+    "icon.new_pack": {
+      "texture": "empiric:textures/gui/studio_icons.png",
+      "u": 16,
+      "v": 48,
+      "width": 16,
+      "height": 16,
+      "texture_width": 128,
+      "texture_height": 80
+    },
+    "icon.upload": {
+      "texture": "empiric:textures/gui/studio_icons.png",
+      "u": 32,
+      "v": 48,
+      "width": 16,
+      "height": 16,
+      "texture_width": 128,
+      "texture_height": 80
+    },
+    "icon.search": {
+      "texture": "empiric:textures/gui/studio_icons.png",
+      "u": 48,
+      "v": 48,
+      "width": 16,
+      "height": 16,
+      "texture_width": 128,
+      "texture_height": 80
+    },
+    "icon.reload": {
+      "texture": "empiric:textures/gui/studio_icons.png",
+      "u": 64,
+      "v": 48,
+      "width": 16,
+      "height": 16,
+      "texture_width": 128,
+      "texture_height": 80
+    },
+    "icon.close": {
+      "texture": "empiric:textures/gui/studio_icons.png",
+      "u": 80,
+      "v": 48,
+      "width": 16,
+      "height": 16,
+      "texture_width": 128,
+      "texture_height": 80
+    },
+    "icon.warning": {
+      "texture": "empiric:textures/gui/studio_icons.png",
+      "u": 96,
+      "v": 48,
+      "width": 16,
+      "height": 16,
+      "texture_width": 128,
+      "texture_height": 80
+    },
+    "icon.error": {
+      "texture": "empiric:textures/gui/studio_icons.png",
+      "u": 112,
+      "v": 48,
+      "width": 16,
+      "height": 16,
+      "texture_width": 128,
+      "texture_height": 80
+    },
+    "icon.add": {
+      "texture": "empiric:textures/gui/studio_icons.png",
+      "u": 0,
+      "v": 64,
+      "width": 16,
+      "height": 16,
+      "texture_width": 128,
+      "texture_height": 80
+    },
+    "icon.remove": {
+      "texture": "empiric:textures/gui/studio_icons.png",
+      "u": 16,
+      "v": 64,
+      "width": 16,
+      "height": 16,
+      "texture_width": 128,
+      "texture_height": 80
+    },
+    "icon.module": {
+      "texture": "empiric:textures/gui/studio_icons.png",
+      "u": 32,
+      "v": 64,
+      "width": 16,
+      "height": 16,
+      "texture_width": 128,
+      "texture_height": 80
+    },
+    "icon.trait": {
+      "texture": "empiric:textures/gui/studio_icons.png",
+      "u": 48,
+      "v": 64,
+      "width": 16,
+      "height": 16,
+      "texture_width": 128,
+      "texture_height": 80
+    },
+    "icon.host": {
+      "texture": "empiric:textures/gui/studio_icons.png",
+      "u": 64,
+      "v": 64,
+      "width": 16,
+      "height": 16,
+      "texture_width": 128,
+      "texture_height": 80
+    },
+    "icon.part": {
+      "texture": "empiric:textures/gui/studio_icons.png",
+      "u": 80,
+      "v": 64,
+      "width": 16,
+      "height": 16,
+      "texture_width": 128,
+      "texture_height": 80
+    },
+    "icon.file": {
+      "texture": "empiric:textures/gui/studio_icons.png",
+      "u": 96,
+      "v": 64,
+      "width": 16,
+      "height": 16,
+      "texture_width": 128,
+      "texture_height": 80
+    },
+    "icon.inherited": {
+      "texture": "empiric:textures/gui/studio_icons.png",
+      "u": 112,
+      "v": 64,
+      "width": 16,
+      "height": 16,
+      "texture_width": 128,
+      "texture_height": 80
+    }
+  },
+  "sounds": {
+    "click": "minecraft:ui.button.click",
+    "toggle": "minecraft:ui.button.click",
+    "dial": "minecraft:block.wooden_button.click_on"
+  }
+}

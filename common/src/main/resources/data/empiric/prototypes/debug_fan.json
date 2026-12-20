@@ -1,0 +1,20 @@
+{
+  "host": {
+    "block": {
+      "model": "empiric:block/debug_fan",
+      "hardness": 1.0,
+      "facing": true,
+      "screen": "empiric:debug_fan_screen"
+    },
+    "item": {
+      "name": "block.empiric.debug_fan",
+      "description": [
+        "block.empiric.debug_fan.desc",
+        "block.empiric.debug.configure"
+      ]
+    }
+  },
+  "modules": {
+    "empiric:debug_fan_module": {}
+  }
+}

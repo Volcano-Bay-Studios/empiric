@@ -1,0 +1,25 @@
+{
+  "host": {
+    "block": {
+      "model": "empiric:block/debug_vent",
+      "hardness": 1.0,
+      "facing": true,
+      "screen": "empiric:debug_vent_screen"
+    },
+    "item": {
+      "name": "block.empiric.debug_vent",
+      "description": [
+        "block.empiric.debug_vent.desc",
+        "block.empiric.debug.configure"
+      ]
+    }
+  },
+  "modules": {
+    "empiric:debug_vent_module": {},
+    "empiric:network_member": {
+      "networks": [
+        "empiric:volume"
+      ]
+    }
+  }
+}

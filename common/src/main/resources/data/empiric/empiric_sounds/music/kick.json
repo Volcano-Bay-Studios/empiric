@@ -1,0 +1,88 @@
+{
+  "inputs": {
+    "frequency": {
+      "min": 20,
+      "max": 8000,
+      "default": 440
+    },
+    "velocity": {
+      "min": 0,
+      "max": 1,
+      "default": 0.7
+    }
+  },
+  "nodes": {
+    "n0": {
+      "type": "empiric:adsr",
+      "attack": 0.001,
+      "decay": 0.07,
+      "sustain": 0,
+      "release": 0.07
+    },
+    "n1": {
+      "type": "empiric:map",
+      "in": "n0",
+      "in_min": 0,
+      "in_max": 1,
+      "out_min": 46,
+      "out_max": 170
+    },
+    "n2": {
+      "type": "empiric:adsr",
+      "attack": 0.001,
+      "decay": 0.32,
+      "sustain": 0,
+      "release": 0.08
+    },
+    "n3": {
+      "type": "empiric:multiply",
+      "a": "n2",
+      "b": "$velocity"
+    },
+    "n4": {
+      "type": "empiric:sine",
+      "frequency": "n1",
+      "amplitude": "n3"
+    },
+    "n5": {
+      "type": "empiric:adsr",
+      "attack": 0.001,
+      "decay": 0.006,
+      "sustain": 0,
+      "release": 0.004
+    },
+    "n6": {
+      "type": "empiric:multiply",
+      "a": "n5",
+      "b": "$velocity"
+    },
+    "n7": {
+      "type": "empiric:multiply",
+      "a": "n6",
+      "b": 0.25
+    },
+    "n8": {
+      "type": "empiric:white_noise",
+      "amplitude": "n7"
+    },
+    "n9": {
+      "type": "empiric:biquad",
+      "in": "n8",
+      "frequency": 3000,
+      "q": 0.7,
+      "mode": "highpass"
+    },
+    "n10": {
+      "type": "empiric:add",
+      "a": "n4",
+      "b": "n9"
+    },
+    "n11": {
+      "type": "empiric:multiply",
+      "a": "n10",
+      "b": 0.3993
+    }
+  },
+  "output": "n11",
+  "tail": 0.12
+}

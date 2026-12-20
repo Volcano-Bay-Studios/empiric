@@ -1,0 +1,32 @@
+{
+  "host": {
+    "block": {
+      "model": "empiric:block/debug_fire",
+      "hardness": 1.0,
+      "light": 13,
+      "model_off": "empiric:block/debug_fire_out",
+      "particles": [
+        {
+          "type": "minecraft:flame",
+          "count": 3
+        },
+        {
+          "type": "minecraft:large_smoke",
+          "chance": 0.33,
+          "speed": 0.05
+        }
+      ],
+      "screen": "empiric:debug_fire_screen"
+    },
+    "item": {
+      "name": "block.empiric.debug_fire",
+      "description": [
+        "block.empiric.debug_fire.desc",
+        "block.empiric.debug.configure"
+      ]
+    }
+  },
+  "modules": {
+    "empiric:debug_fire_module": {}
+  }
+}

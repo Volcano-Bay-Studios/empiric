@@ -1,0 +1,11 @@
+{
+  "blocks": [
+    "minecraft:glass",
+    "minecraft:glass_pane",
+    "minecraft:tinted_glass"
+  ],
+  "conductivity": 1.0,
+  "density": 2500,
+  "specificHeat": 840,
+  "emissivity": 0.92
+}

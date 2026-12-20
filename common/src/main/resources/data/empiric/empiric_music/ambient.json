@@ -1,0 +1,1271 @@
+{
+  "bpm": 84.0,
+  "beats_per_bar": 4,
+  "key": "A3",
+  "scale": "minor",
+  "chords": [
+    0,
+    5,
+    2,
+    6
+  ],
+  "bars_per_chord": 2,
+  "loop": true,
+  "states": {
+    "intensity": 0.3
+  },
+  "tracks": [
+    {
+      "id": "pad",
+      "name": "Pad",
+      "sound": "empiric:music/pad",
+      "volume": 1.0,
+      "polyphony": 8,
+      "muted": false,
+      "mix": {
+        "pan": 0.0,
+        "reverb": 0.0,
+        "echo": 0.0,
+        "bass": 1.0,
+        "treble": 1.0
+      },
+      "pads": [],
+      "automation": [],
+      "effects": [],
+      "output": "track_4",
+      "sends": [
+        {
+          "target": "bus_room",
+          "amount": 1.0
+        }
+      ]
+    },
+    {
+      "id": "bass",
+      "name": "Bass",
+      "sound": "empiric:music/bass",
+      "volume": 1.0,
+      "polyphony": 1,
+      "muted": false,
+      "mix": {
+        "pan": 0.0,
+        "reverb": 0.0,
+        "echo": 0.0,
+        "bass": 1.0,
+        "treble": 1.0
+      },
+      "pads": [],
+      "automation": [],
+      "effects": [],
+      "output": "",
+      "sends": [
+        {
+          "target": "bus_room",
+          "amount": 1.0
+        }
+      ]
+    },
+    {
+      "id": "pluck",
+      "name": "Pluck",
+      "sound": "empiric:music/pluck",
+      "volume": 1.0,
+      "polyphony": 6,
+      "muted": false,
+      "mix": {
+        "pan": 0.0,
+        "reverb": 0.0,
+        "echo": 0.0,
+        "bass": 1.0,
+        "treble": 1.0
+      },
+      "pads": [],
+      "automation": [],
+      "effects": [],
+      "output": "",
+      "sends": [
+        {
+          "target": "bus_room",
+          "amount": 1.0
+        }
+      ]
+    },
+    {
+      "id": "track_1",
+      "name": "Track 1",
+      "sound": "empiric:music/pluck",
+      "volume": 1.0,
+      "polyphony": 16,
+      "muted": false,
+      "mix": {
+        "pan": 0.0,
+        "reverb": 0.0,
+        "echo": 0.0,
+        "bass": 1.0,
+        "treble": 1.0
+      },
+      "pads": [
+        {
+          "pitch": 49,
+          "name": "Crash",
+          "sound": "empiric:music/crash",
+          "volume": 1.0
+        },
+        {
+          "pitch": 51,
+          "name": "Ride",
+          "sound": "empiric:music/ride",
+          "volume": 1.0
+        },
+        {
+          "pitch": 46,
+          "name": "Open hat",
+          "sound": "empiric:music/open_hat",
+          "volume": 1.0
+        },
+        {
+          "pitch": 42,
+          "name": "Closed hat",
+          "sound": "empiric:music/closed_hat",
+          "volume": 1.0
+        },
+        {
+          "pitch": 70,
+          "name": "Shaker",
+          "sound": "empiric:music/shaker",
+          "volume": 1.0
+        },
+        {
+          "pitch": 45,
+          "name": "Tom",
+          "sound": "empiric:music/tom",
+          "volume": 1.0
+        },
+        {
+          "pitch": 39,
+          "name": "Clap",
+          "sound": "empiric:music/clap",
+          "volume": 1.0
+        },
+        {
+          "pitch": 37,
+          "name": "Rim",
+          "sound": "empiric:music/rim",
+          "volume": 1.0
+        },
+        {
+          "pitch": 38,
+          "name": "Snare",
+          "sound": "empiric:music/snare",
+          "volume": 1.0
+        },
+        {
+          "pitch": 36,
+          "name": "Kick",
+          "sound": "empiric:music/kick",
+          "volume": 1.0
+        }
+      ],
+      "automation": [],
+      "effects": [
+        {
+          "type": "empiric:gain",
+          "enabled": true,
+          "params": {},
+          "automation": [],
+          "inputs": [
+            -1
+          ],
+          "to_output": true
+        },
+        {
+          "type": "empiric:reverb",
+          "enabled": true,
+          "params": {
+            "damping": 0.3,
+            "size": 0.9,
+            "mix": 0.35
+          },
+          "automation": [],
+          "inputs": [
+            -1
+          ],
+          "to_output": true
+        },
+        {
+          "type": "empiric:reverb",
+          "enabled": true,
+          "params": {
+            "damping": 0.3,
+            "size": 0.9,
+            "mix": 0.35
+          },
+          "automation": [],
+          "inputs": [
+            -1
+          ],
+          "to_output": true
+        }
+      ],
+      "output": "",
+      "sends": [
+        {
+          "target": "bus_room",
+          "amount": 1.0
+        }
+      ]
+    },
+    {
+      "id": "track_2",
+      "name": "Banjo",
+      "sound": "empiric:music/banjo",
+      "volume": 1.0,
+      "polyphony": 16,
+      "muted": false,
+      "mix": {
+        "pan": 0.0,
+        "reverb": 0.0,
+        "echo": 0.0,
+        "bass": 1.0,
+        "treble": 1.0
+      },
+      "pads": [],
+      "automation": [],
+      "effects": [],
+      "output": "",
+      "sends": [
+        {
+          "target": "bus_room",
+          "amount": 1.0
+        }
+      ]
+    },
+    {
+      "id": "track_3",
+      "name": "Track 3",
+      "sound": "empiric:music/pluck",
+      "volume": 1.0,
+      "polyphony": 16,
+      "muted": false,
+      "mix": {
+        "pan": 0.0,
+        "reverb": 0.0,
+        "echo": 0.0,
+        "bass": 1.0,
+        "treble": 1.0
+      },
+      "pads": [
+        {
+          "pitch": 49,
+          "name": "Crash",
+          "sound": "empiric:music/crash",
+          "volume": 1.0
+        },
+        {
+          "pitch": 51,
+          "name": "Ride",
+          "sound": "empiric:music/ride",
+          "volume": 1.0
+        },
+        {
+          "pitch": 46,
+          "name": "Open hat",
+          "sound": "empiric:music/open_hat",
+          "volume": 1.0
+        },
+        {
+          "pitch": 42,
+          "name": "Closed hat",
+          "sound": "empiric:music/closed_hat",
+          "volume": 1.0
+        },
+        {
+          "pitch": 70,
+          "name": "Shaker",
+          "sound": "empiric:music/shaker",
+          "volume": 1.0
+        },
+        {
+          "pitch": 45,
+          "name": "Tom",
+          "sound": "empiric:music/tom",
+          "volume": 1.0
+        },
+        {
+          "pitch": 39,
+          "name": "Clap",
+          "sound": "empiric:music/clap",
+          "volume": 1.0
+        },
+        {
+          "pitch": 37,
+          "name": "Rim",
+          "sound": "empiric:music/rim",
+          "volume": 1.0
+        },
+        {
+          "pitch": 38,
+          "name": "Snare",
+          "sound": "empiric:music/snare",
+          "volume": 1.0
+        },
+        {
+          "pitch": 36,
+          "name": "Kick",
+          "sound": "empiric:music/kick",
+          "volume": 1.0
+        }
+      ],
+      "automation": [],
+      "effects": [],
+      "output": "",
+      "sends": [
+        {
+          "target": "bus_room",
+          "amount": 1.0
+        }
+      ]
+    },
+    {
+      "id": "track_4",
+      "name": "Track 4",
+      "sound": "empiric:music/pluck",
+      "volume": 1.0,
+      "polyphony": 16,
+      "muted": false,
+      "mix": {
+        "pan": 0.0,
+        "reverb": 0.0,
+        "echo": 0.0,
+        "bass": 1.0,
+        "treble": 1.0
+      },
+      "pads": [],
+      "automation": [],
+      "effects": [
+        {
+          "type": "empiric:gain",
+          "enabled": true,
+          "params": {
+            "gain": 0.3
+          },
+          "automation": [],
+          "inputs": [],
+          "to_output": false
+        },
+        {
+          "type": "empiric:reverb",
+          "enabled": true,
+          "params": {
+            "size": 1.0
+          },
+          "automation": [],
+          "inputs": [],
+          "to_output": false
+        }
+      ],
+      "output": "",
+      "sends": [
+        {
+          "target": "bus_room",
+          "amount": 1.0
+        }
+      ]
+    },
+    {
+      "id": "bus_room",
+      "name": "Room",
+      "sound": "empiric:music/pad",
+      "volume": 1.5,
+      "polyphony": 1,
+      "muted": false,
+      "mix": {
+        "pan": 0.0,
+        "reverb": 0.0,
+        "echo": 0.0,
+        "bass": 1.0,
+        "treble": 1.0
+      },
+      "pads": [],
+      "automation": [],
+      "effects": [
+        {
+          "type": "empiric:reverb",
+          "enabled": true,
+          "params": {
+            "mix": 1.0,
+            "size": 0.74
+          },
+          "automation": [],
+          "inputs": [],
+          "to_output": false
+        }
+      ],
+      "output": "",
+      "sends": []
+    }
+  ],
+  "clips": [
+    {
+      "id": "pads",
+      "name": "Pads",
+      "length": 32.0,
+      "notes": [
+        {
+          "beat": 0.0,
+          "length": 7.75,
+          "pitch": 57,
+          "velocity": 0.6
+        },
+        {
+          "beat": 0.0,
+          "length": 7.75,
+          "pitch": 60,
+          "velocity": 0.6
+        },
+        {
+          "beat": 0.0,
+          "length": 7.75,
+          "pitch": 64,
+          "velocity": 0.6
+        },
+        {
+          "beat": 0.0,
+          "length": 7.75,
+          "pitch": 67,
+          "velocity": 0.6
+        },
+        {
+          "beat": 8.0,
+          "length": 7.75,
+          "pitch": 65,
+          "velocity": 0.6
+        },
+        {
+          "beat": 8.0,
+          "length": 7.75,
+          "pitch": 69,
+          "velocity": 0.6
+        },
+        {
+          "beat": 8.0,
+          "length": 7.75,
+          "pitch": 72,
+          "velocity": 0.6
+        },
+        {
+          "beat": 8.0,
+          "length": 7.75,
+          "pitch": 76,
+          "velocity": 0.6
+        },
+        {
+          "beat": 16.0,
+          "length": 7.75,
+          "pitch": 60,
+          "velocity": 0.6
+        },
+        {
+          "beat": 16.0,
+          "length": 7.75,
+          "pitch": 64,
+          "velocity": 0.6
+        },
+        {
+          "beat": 16.0,
+          "length": 7.75,
+          "pitch": 67,
+          "velocity": 0.6
+        },
+        {
+          "beat": 16.0,
+          "length": 7.75,
+          "pitch": 71,
+          "velocity": 0.6
+        },
+        {
+          "beat": 24.0,
+          "length": 7.75,
+          "pitch": 67,
+          "velocity": 0.6
+        },
+        {
+          "beat": 24.0,
+          "length": 7.75,
+          "pitch": 71,
+          "velocity": 0.6
+        },
+        {
+          "beat": 24.0,
+          "length": 7.75,
+          "pitch": 74,
+          "velocity": 0.6
+        },
+        {
+          "beat": 24.0,
+          "length": 7.75,
+          "pitch": 77,
+          "velocity": 0.6
+        }
+      ],
+      "melody": {},
+      "automation": []
+    },
+    {
+      "id": "bassline",
+      "name": "Bassline",
+      "length": 32.0,
+      "notes": [
+        {
+          "beat": 0.0,
+          "length": 1.5,
+          "pitch": 33,
+          "velocity": 0.8
+        },
+        {
+          "beat": 4.0,
+          "length": 1.5,
+          "pitch": 33,
+          "velocity": 0.8
+        },
+        {
+          "beat": 8.0,
+          "length": 1.5,
+          "pitch": 41,
+          "velocity": 0.8
+        },
+        {
+          "beat": 12.0,
+          "length": 1.5,
+          "pitch": 41,
+          "velocity": 0.8
+        },
+        {
+          "beat": 16.0,
+          "length": 1.5,
+          "pitch": 36,
+          "velocity": 0.8
+        },
+        {
+          "beat": 20.0,
+          "length": 1.5,
+          "pitch": 36,
+          "velocity": 0.8
+        },
+        {
+          "beat": 24.0,
+          "length": 1.5,
+          "pitch": 43,
+          "velocity": 0.8
+        },
+        {
+          "beat": 28.0,
+          "length": 1.5,
+          "pitch": 43,
+          "velocity": 0.8
+        }
+      ],
+      "melody": {},
+      "automation": []
+    },
+    {
+      "id": "bass_fill",
+      "name": "Bass fill",
+      "length": 32.0,
+      "notes": [
+        {
+          "beat": 2.5,
+          "length": 0.5,
+          "pitch": 33,
+          "velocity": 0.55
+        },
+        {
+          "beat": 3.0,
+          "length": 0.75,
+          "pitch": 40,
+          "velocity": 0.6
+        },
+        {
+          "beat": 6.5,
+          "length": 0.5,
+          "pitch": 33,
+          "velocity": 0.55
+        },
+        {
+          "beat": 7.0,
+          "length": 0.75,
+          "pitch": 40,
+          "velocity": 1.0
+        },
+        {
+          "beat": 10.5,
+          "length": 0.5,
+          "pitch": 41,
+          "velocity": 0.55
+        },
+        {
+          "beat": 11.0,
+          "length": 0.75,
+          "pitch": 48,
+          "velocity": 0.6
+        },
+        {
+          "beat": 14.5,
+          "length": 0.5,
+          "pitch": 41,
+          "velocity": 0.55
+        },
+        {
+          "beat": 15.0,
+          "length": 0.75,
+          "pitch": 48,
+          "velocity": 0.53125
+        },
+        {
+          "beat": 18.5,
+          "length": 0.5,
+          "pitch": 36,
+          "velocity": 0.55
+        },
+        {
+          "beat": 19.0,
+          "length": 0.75,
+          "pitch": 43,
+          "velocity": 0.6
+        },
+        {
+          "beat": 22.5,
+          "length": 0.5,
+          "pitch": 36,
+          "velocity": 0.55
+        },
+        {
+          "beat": 23.0,
+          "length": 0.75,
+          "pitch": 43,
+          "velocity": 0.6
+        },
+        {
+          "beat": 26.5,
+          "length": 0.5,
+          "pitch": 43,
+          "velocity": 0.55
+        },
+        {
+          "beat": 27.0,
+          "length": 0.75,
+          "pitch": 50,
+          "velocity": 0.6
+        },
+        {
+          "beat": 30.5,
+          "length": 0.5,
+          "pitch": 43,
+          "velocity": 0.55
+        },
+        {
+          "beat": 31.0,
+          "length": 0.75,
+          "pitch": 50,
+          "velocity": 0.6
+        }
+      ],
+      "melody": {},
+      "automation": []
+    },
+    {
+      "id": "plucks",
+      "name": "Generated plucks",
+      "length": 4.0,
+      "notes": [
+        {
+          "beat": 0.0,
+          "length": 1.0,
+          "pitch": 72,
+          "velocity": 0.984375
+        },
+        {
+          "beat": 1.0,
+          "length": 1.0,
+          "pitch": 74,
+          "velocity": 0.75
+        }
+      ],
+      "melody": {},
+      "automation": []
+    },
+    {
+      "id": "clip_1",
+      "name": "Clip 1",
+      "length": 4.0,
+      "notes": [],
+      "melody": {},
+      "automation": []
+    },
+    {
+      "id": "clip_2",
+      "name": "Clip 2",
+      "length": 4.0,
+      "notes": [],
+      "melody": {},
+      "automation": []
+    },
+    {
+      "id": "clip_3",
+      "name": "Generated plucks copy",
+      "length": 4.0,
+      "notes": [
+        {
+          "beat": 0.0,
+          "length": 1.0,
+          "pitch": 72,
+          "velocity": 0.984375
+        },
+        {
+          "beat": 1.0,
+          "length": 1.0,
+          "pitch": 74,
+          "velocity": 0.75
+        }
+      ],
+      "melody": {},
+      "automation": []
+    },
+    {
+      "id": "clip_4",
+      "name": "Clip 4",
+      "length": 32.0,
+      "notes": [
+        {
+          "beat": 0.0,
+          "length": 1.0,
+          "pitch": 69,
+          "velocity": 0.75
+        },
+        {
+          "beat": 1.0,
+          "length": 1.0,
+          "pitch": 71,
+          "velocity": 0.75
+        },
+        {
+          "beat": 6.0,
+          "length": 1.0,
+          "pitch": 67,
+          "velocity": 0.75
+        },
+        {
+          "beat": 5.0,
+          "length": 1.0,
+          "pitch": 72,
+          "velocity": 0.75
+        },
+        {
+          "beat": 7.0,
+          "length": 1.0,
+          "pitch": 74,
+          "velocity": 0.75
+        },
+        {
+          "beat": 9.0,
+          "length": 0.5,
+          "pitch": 72,
+          "velocity": 0.75
+        },
+        {
+          "beat": 9.5,
+          "length": 0.5,
+          "pitch": 71,
+          "velocity": 0.75
+        },
+        {
+          "beat": 12.0,
+          "length": 1.0,
+          "pitch": 72,
+          "velocity": 0.75
+        },
+        {
+          "beat": 13.0,
+          "length": 1.0,
+          "pitch": 71,
+          "velocity": 0.75
+        },
+        {
+          "beat": 3.0,
+          "length": 0.5,
+          "pitch": 69,
+          "velocity": 0.75
+        },
+        {
+          "beat": 16.0,
+          "length": 1.0,
+          "pitch": 74,
+          "velocity": 0.75
+        },
+        {
+          "beat": 17.0,
+          "length": 1.0,
+          "pitch": 72,
+          "velocity": 0.75
+        },
+        {
+          "beat": 18.0,
+          "length": 0.5,
+          "pitch": 76,
+          "velocity": 0.75
+        },
+        {
+          "beat": 18.5,
+          "length": 0.5,
+          "pitch": 77,
+          "velocity": 0.75
+        },
+        {
+          "beat": 20.0,
+          "length": 1.0,
+          "pitch": 72,
+          "velocity": 0.75
+        },
+        {
+          "beat": 22.0,
+          "length": 1.0,
+          "pitch": 72,
+          "velocity": 0.75
+        },
+        {
+          "beat": 23.0,
+          "length": 1.0,
+          "pitch": 71,
+          "velocity": 0.75
+        },
+        {
+          "beat": 24.0,
+          "length": 1.0,
+          "pitch": 65,
+          "velocity": 0.75
+        },
+        {
+          "beat": 25.0,
+          "length": 1.0,
+          "pitch": 64,
+          "velocity": 0.75
+        },
+        {
+          "beat": 28.0,
+          "length": 1.0,
+          "pitch": 65,
+          "velocity": 0.75
+        },
+        {
+          "beat": 30.0,
+          "length": 1.0,
+          "pitch": 64,
+          "velocity": 0.75
+        },
+        {
+          "beat": 3.5,
+          "length": 0.5,
+          "pitch": 67,
+          "velocity": 0.75
+        }
+      ],
+      "melody": {},
+      "automation": []
+    },
+    {
+      "id": "clip_5",
+      "name": "Clip 5",
+      "length": 32.0,
+      "notes": [
+        {
+          "beat": 0.0,
+          "length": 0.25,
+          "pitch": 31,
+          "velocity": 0.75
+        }
+      ],
+      "melody": {},
+      "automation": []
+    },
+    {
+      "id": "clip_6",
+      "name": "Clip 6",
+      "length": 4.0,
+      "notes": [],
+      "melody": {},
+      "automation": []
+    },
+    {
+      "id": "clip_7",
+      "name": "Clip 7",
+      "length": 4.0,
+      "notes": [
+        {
+          "beat": 0.0,
+          "length": 0.5,
+          "pitch": 29,
+          "velocity": 0.75
+        },
+        {
+          "beat": 0.5,
+          "length": 0.5,
+          "pitch": 29,
+          "velocity": 0.75
+        },
+        {
+          "beat": 1.0,
+          "length": 0.5,
+          "pitch": 29,
+          "velocity": 0.75
+        },
+        {
+          "beat": 1.5,
+          "length": 0.5,
+          "pitch": 29,
+          "velocity": 0.75
+        },
+        {
+          "beat": 2.0,
+          "length": 0.5,
+          "pitch": 29,
+          "velocity": 0.75
+        },
+        {
+          "beat": 2.5,
+          "length": 0.5,
+          "pitch": 29,
+          "velocity": 0.75
+        },
+        {
+          "beat": 3.0,
+          "length": 0.5,
+          "pitch": 29,
+          "velocity": 0.75
+        },
+        {
+          "beat": 3.5,
+          "length": 0.5,
+          "pitch": 29,
+          "velocity": 0.75
+        },
+        {
+          "beat": 0.0,
+          "length": 0.5,
+          "pitch": 26,
+          "velocity": 0.75
+        },
+        {
+          "beat": 0.5,
+          "length": 0.5,
+          "pitch": 26,
+          "velocity": 0.75
+        },
+        {
+          "beat": 1.0,
+          "length": 0.5,
+          "pitch": 26,
+          "velocity": 0.75
+        },
+        {
+          "beat": 1.5,
+          "length": 0.5,
+          "pitch": 26,
+          "velocity": 0.75
+        },
+        {
+          "beat": 2.0,
+          "length": 0.5,
+          "pitch": 26,
+          "velocity": 0.75
+        },
+        {
+          "beat": 2.5,
+          "length": 0.5,
+          "pitch": 26,
+          "velocity": 0.75
+        },
+        {
+          "beat": 3.0,
+          "length": 0.5,
+          "pitch": 26,
+          "velocity": 0.75
+        },
+        {
+          "beat": 3.5,
+          "length": 0.5,
+          "pitch": 26,
+          "velocity": 0.75
+        },
+        {
+          "beat": 30.25,
+          "length": 0.5,
+          "pitch": 29,
+          "velocity": 0.75
+        }
+      ],
+      "melody": {},
+      "automation": []
+    },
+    {
+      "id": "clip_8",
+      "name": "Clip 8",
+      "length": 4.0,
+      "notes": [],
+      "melody": {},
+      "automation": []
+    },
+    {
+      "id": "clip_9",
+      "name": "Clip 9",
+      "length": 4.0,
+      "notes": [],
+      "melody": {},
+      "automation": []
+    },
+    {
+      "id": "clip_10",
+      "name": "Clip 10",
+      "length": 16.0,
+      "notes": [],
+      "melody": {
+        "step": 0.5,
+        "length": 0.45,
+        "low": 0,
+        "high": 7,
+        "start": 2,
+        "move": 2,
+        "chance": 0.3,
+        "downbeat_chance": 0.7,
+        "velocity": 0.5,
+        "downbeat_velocity": 0.7
+      },
+      "automation": []
+    },
+    {
+      "id": "clip_11",
+      "name": "Clip 11",
+      "length": 32.0,
+      "notes": [],
+      "melody": {
+        "step": 0.25,
+        "length": 0.45,
+        "low": 0,
+        "high": 7,
+        "start": 2,
+        "move": 2,
+        "chance": 0.3,
+        "downbeat_chance": 0.7,
+        "velocity": 0.5,
+        "downbeat_velocity": 0.7,
+        "idea": 3,
+        "humanize": 0.22,
+        "syncopation": 0.1,
+        "variation": 0.26,
+        "breathe": 0.53,
+        "gate": 0.59,
+        "shape": "fall",
+        "rhythm": "steady",
+        "resolve": true
+      },
+      "automation": [
+        {
+          "target": "velocity",
+          "state": "intensity",
+          "low": 0.5,
+          "high": 0.94,
+          "points": []
+        },
+        {
+          "target": "density",
+          "state": "intensity",
+          "low": 0.5,
+          "high": 1.0,
+          "points": []
+        },
+        {
+          "target": "lift",
+          "state": "intensity",
+          "low": 0.0,
+          "high": 0.0,
+          "points": []
+        }
+      ]
+    },
+    {
+      "id": "clip_12",
+      "name": "Clip 12",
+      "length": 32.0,
+      "notes": [],
+      "melody": {},
+      "automation": []
+    },
+    {
+      "id": "clip_13",
+      "name": "Clip 13",
+      "length": 32.0,
+      "notes": [
+        {
+          "beat": 0.0,
+          "length": 0.225,
+          "pitch": 36,
+          "velocity": 0.75
+        }
+      ],
+      "melody": {},
+      "automation": []
+    },
+    {
+      "id": "clip_14",
+      "name": "Clip 14",
+      "length": 8.0,
+      "notes": [],
+      "melody": {},
+      "automation": []
+    },
+    {
+      "id": "clip_15",
+      "name": "Clip 15",
+      "length": 4.0,
+      "notes": [],
+      "melody": {},
+      "automation": []
+    },
+    {
+      "id": "clip_16",
+      "name": "Clip 16",
+      "length": 32.0,
+      "notes": [],
+      "melody": {},
+      "automation": []
+    }
+  ],
+  "placements": [
+    {
+      "track": "pad",
+      "clip": "pads",
+      "beat": 0.0,
+      "repeat": 1,
+      "length": 0.0,
+      "above": {},
+      "below": {},
+      "outside": {},
+      "offset": 0.0
+    },
+    {
+      "track": "bass",
+      "clip": "bassline",
+      "beat": 0.0,
+      "repeat": 1,
+      "length": 0.0,
+      "above": {},
+      "below": {},
+      "outside": {},
+      "offset": 0.0
+    },
+    {
+      "track": "bass",
+      "clip": "bass_fill",
+      "beat": 0.0,
+      "repeat": 1,
+      "length": 0.0,
+      "above": {
+        "intensity": 0.45
+      },
+      "below": {},
+      "outside": {},
+      "offset": 0.0
+    },
+    {
+      "track": "pluck",
+      "clip": "clip_4",
+      "beat": 0.0,
+      "repeat": 1,
+      "length": 0.0,
+      "above": {},
+      "below": {},
+      "outside": {},
+      "offset": 0.0
+    },
+    {
+      "track": "track_2",
+      "clip": "clip_11",
+      "beat": 0.0,
+      "repeat": 1,
+      "length": 32.0,
+      "above": {},
+      "below": {},
+      "outside": {},
+      "offset": 0.0
+    },
+    {
+      "track": "track_1",
+      "clip": "clip_12",
+      "beat": 0.0,
+      "repeat": 1,
+      "length": 0.0,
+      "above": {},
+      "below": {},
+      "outside": {},
+      "offset": 0.0
+    },
+    {
+      "track": "track_3",
+      "clip": "clip_13",
+      "beat": 0.0,
+      "repeat": 1,
+      "length": 32.0,
+      "above": {},
+      "below": {},
+      "outside": {},
+      "offset": 0.0
+    }
+  ],
+  "sections": [],
+  "playtest": [
+    {
+      "state": "intensity",
+      "points": [
+        {
+          "beat": 0.0,
+          "value": 0.0
+        },
+        {
+          "beat": 14.0,
+          "value": 0.0
+        },
+        {
+          "beat": 14.5,
+          "value": 0.4941860465116279
+        },
+        {
+          "beat": 31.5,
+          "value": 1.0
+        },
+        {
+          "beat": 32.0,
+          "value": 0.0
+        }
+      ]
+    }
+  ],
+  "master": {
+    "id": "master",
+    "name": "Master",
+    "sound": "",
+    "volume": 1.0,
+    "polyphony": 1,
+    "muted": false,
+    "mix": {
+      "pan": 0.0,
+      "reverb": 0.0,
+      "echo": 0.0,
+      "bass": 1.0,
+      "treble": 1.0
+    },
+    "pads": [],
+    "automation": [],
+    "effects": [],
+    "output": "",
+    "sends": []
+  }
+}

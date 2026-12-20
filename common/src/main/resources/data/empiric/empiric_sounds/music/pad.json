@@ -1,0 +1,62 @@
+{
+  "inputs": {
+    "frequency": {
+      "min": 20,
+      "max": 8000,
+      "default": 440
+    },
+    "velocity": {
+      "min": 0,
+      "max": 1,
+      "default": 0.7
+    }
+  },
+  "nodes": {
+    "env": {
+      "type": "empiric:adsr",
+      "attack": 0.45,
+      "decay": 0.4,
+      "sustain": 0.8,
+      "release": 0.9
+    },
+    "level": {
+      "type": "empiric:multiply",
+      "a": "env",
+      "b": "$velocity"
+    },
+    "gain": {
+      "type": "empiric:multiply",
+      "a": "level",
+      "b": 0.1
+    },
+    "detuned": {
+      "type": "empiric:multiply",
+      "a": "$frequency",
+      "b": 1.004
+    },
+    "a": {
+      "type": "empiric:saw",
+      "frequency": "$frequency",
+      "amplitude": "gain"
+    },
+    "b": {
+      "type": "empiric:saw",
+      "frequency": "detuned",
+      "amplitude": "gain"
+    },
+    "mix": {
+      "type": "empiric:add",
+      "a": "a",
+      "b": "b"
+    },
+    "filter": {
+      "type": "empiric:biquad",
+      "mode": "lowpass",
+      "in": "mix",
+      "frequency": 1100,
+      "q": 0.7
+    }
+  },
+  "output": "filter",
+  "tail": 1.0
+}

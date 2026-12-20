@@ -1,0 +1,14 @@
+{
+  "host": {
+    "block": {
+      "appearance": "minecraft:stone",
+      "light": 4
+    },
+    "item": {
+      "name": "Test live edit block"
+    }
+  },
+  "modules": {
+    "empiric:test_block_hooks": {}
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "host": {
+    "block": {
+      "appearance": "minecraft:stone",
+      "hardness": 1.0,
+      "facing": true
+    },
+    "item": {
+      "name": "Test edge mount"
+    }
+  },
+  "modules": {
+    "empiric:test_block_hooks": {},
+    "empiric:edge_mount": {
+      "width": 6,
+      "height": 2
+    }
+  }
+}

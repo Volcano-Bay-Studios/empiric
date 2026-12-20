@@ -1,0 +1,73 @@
+{
+  "inputs": {
+    "velocity": {
+      "min": 0,
+      "max": 1,
+      "default": 0.4,
+      "smoothing": 0.05
+    },
+    "aperture": {
+      "min": 0,
+      "max": 1,
+      "default": 0.5,
+      "smoothing": 0.05
+    }
+  },
+  "nodes": {
+    "envelope": {
+      "type": "empiric:adsr",
+      "attack": 0.08,
+      "decay": 0.01,
+      "sustain": 1,
+      "release": 0.25
+    },
+    "noise": {
+      "type": "empiric:pink_noise",
+      "amplitude": "envelope"
+    },
+    "size": {
+      "type": "empiric:map",
+      "in": "$aperture",
+      "out_min": 3000,
+      "out_max": 500
+    },
+    "speed": {
+      "type": "empiric:map",
+      "in": "$velocity",
+      "out_min": 0.3,
+      "out_max": 2.5
+    },
+    "centre": {
+      "type": "empiric:multiply",
+      "a": "size",
+      "b": "speed"
+    },
+    "band": {
+      "type": "empiric:svf",
+      "in": "noise",
+      "frequency": "centre",
+      "q": 1.4
+    },
+    "curve": {
+      "type": "empiric:power",
+      "in": "$velocity",
+      "exponent": 6
+    },
+    "shaped": {
+      "type": "empiric:multiply",
+      "a": "band.band",
+      "b": "curve"
+    },
+    "scaled": {
+      "type": "empiric:multiply",
+      "a": "shaped",
+      "b": 2
+    },
+    "output": {
+      "type": "empiric:waveshaper",
+      "in": "scaled",
+      "drive": 1
+    }
+  },
+  "output": "output"
+}

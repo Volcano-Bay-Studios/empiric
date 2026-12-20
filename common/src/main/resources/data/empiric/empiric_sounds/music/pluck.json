@@ -1,0 +1,42 @@
+{
+  "inputs": {
+    "frequency": {
+      "min": 20,
+      "max": 8000,
+      "default": 440
+    },
+    "velocity": {
+      "min": 0,
+      "max": 1,
+      "default": 0.7
+    }
+  },
+  "nodes": {
+    "env": {
+      "type": "empiric:adsr",
+      "attack": 0.002,
+      "decay": 0.35,
+      "sustain": 0.0,
+      "release": 0.18
+    },
+    "level": {
+      "type": "empiric:multiply",
+      "a": "env",
+      "b": "$velocity"
+    },
+    "gain": {
+      "type": "empiric:multiply",
+      "a": "level",
+      "b": 0.32
+    },
+    "tone": {
+      "type": "empiric:fm",
+      "frequency": "$frequency",
+      "ratio": 2,
+      "index": 1.1,
+      "amplitude": "gain"
+    }
+  },
+  "output": "tone",
+  "tail": 0.2
+}

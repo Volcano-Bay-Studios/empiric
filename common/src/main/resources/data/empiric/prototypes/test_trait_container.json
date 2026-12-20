@@ -1,0 +1,20 @@
+{
+  "host": {
+    "block": {
+      "appearance": "minecraft:stone",
+      "hardness": 1.0
+    },
+    "item": {
+      "name": "Test trait container"
+    }
+  },
+  "modules": {
+    "empiric:test_block_hooks": {},
+    "empiric:container": {
+      "rows": 1,
+      "title": "Test container",
+      "open_sound": "minecraft:block.chest.open",
+      "close_sound": "minecraft:block.chest.close"
+    }
+  }
+}

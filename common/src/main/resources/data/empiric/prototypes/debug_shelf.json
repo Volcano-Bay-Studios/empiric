@@ -1,0 +1,40 @@
+{
+  "host": {
+    "part": {
+      "size": [
+        14,
+        2,
+        14
+      ],
+      "particles": "minecraft:oak_planks"
+    },
+    "item": {
+      "name": "item.empiric.debug_shelf",
+      "description": [
+        "item.empiric.debug_shelf.desc"
+      ]
+    }
+  },
+  "modules": {
+    "empiric:solid": {},
+    "empiric:support": {
+      "top": 2
+    },
+    "empiric:sneak_pickup": {},
+    "empiric:slots": {
+      "slots": [
+        {
+          "id": "top",
+          "kind": "surface",
+          "x": 0,
+          "y": 2,
+          "z": 0,
+          "width": 14,
+          "height": 14,
+          "depth": 14,
+          "capacity": 0
+        }
+      ]
+    }
+  }
+}

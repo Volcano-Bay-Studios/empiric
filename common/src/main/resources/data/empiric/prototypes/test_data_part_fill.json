@@ -1,0 +1,19 @@
+{
+  "host": {
+    "part": {
+      "size": [
+        6,
+        3,
+        6
+      ]
+    },
+    "item": {
+      "name": "Test data fill part",
+      "stack": 16,
+      "fill": true
+    }
+  },
+  "modules": {
+    "empiric:test_block_hooks": {}
+  }
+}

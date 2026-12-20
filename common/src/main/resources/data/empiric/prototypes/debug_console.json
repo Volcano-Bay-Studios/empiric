@@ -1,0 +1,48 @@
+{
+  "host": {
+    "part": {
+      "size": [
+        12,
+        6,
+        8
+      ],
+      "particles": "minecraft:iron_block"
+    },
+    "item": {
+      "name": "item.empiric.debug_console",
+      "description": [
+        "item.empiric.debug_console.desc"
+      ]
+    }
+  },
+  "modules": {
+    "empiric:solid": {},
+    "empiric:rotatable": {},
+    "empiric:sneak_pickup": {},
+    "empiric:slots": {
+      "slots": [
+        {
+          "id": "card_a",
+          "kind": "socket",
+          "x": 2,
+          "y": 6,
+          "z": 2,
+          "accepts": [
+            "empiric:debug_card"
+          ]
+        },
+        {
+          "id": "card_b",
+          "kind": "socket",
+          "x": 7,
+          "y": 6,
+          "z": 2,
+          "accepts": [
+            "empiric:debug_card"
+          ],
+          "hold": "LOCKED"
+        }
+      ]
+    }
+  }
+}

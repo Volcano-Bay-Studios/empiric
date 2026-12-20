@@ -1,0 +1,15 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "xyz.volcanobay.empiric.mixin.sable",
+  "plugin": "xyz.volcanobay.empiric.mixin.sable.SableMixinPlugin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "SubLevelAssemblyHelperMixin",
+    "SubLevelMixin",
+    "SubLevelSerializerMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

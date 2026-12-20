@@ -1,0 +1,119 @@
+{
+  "inputs": {
+    "frequency": {
+      "min": 20,
+      "max": 8000,
+      "default": 440
+    },
+    "velocity": {
+      "min": 0,
+      "max": 1,
+      "default": 0.7
+    }
+  },
+  "nodes": {
+    "n0": {
+      "type": "empiric:sine",
+      "frequency": 5.5,
+      "amplitude": 0.25
+    },
+    "n1": {
+      "type": "empiric:add",
+      "a": 0.75,
+      "b": "n0"
+    },
+    "n2": {
+      "type": "empiric:adsr",
+      "attack": 0.002,
+      "decay": 2.2,
+      "sustain": 0,
+      "release": 0.7
+    },
+    "n3": {
+      "type": "empiric:multiply",
+      "a": "n2",
+      "b": "$velocity"
+    },
+    "n4": {
+      "type": "empiric:sine",
+      "frequency": "$frequency",
+      "amplitude": "n3"
+    },
+    "n5": {
+      "type": "empiric:multiply",
+      "a": "$frequency",
+      "b": 4
+    },
+    "n6": {
+      "type": "empiric:adsr",
+      "attack": 0.002,
+      "decay": 0.5,
+      "sustain": 0,
+      "release": 0.5
+    },
+    "n7": {
+      "type": "empiric:multiply",
+      "a": "n6",
+      "b": "$velocity"
+    },
+    "n8": {
+      "type": "empiric:multiply",
+      "a": "n7",
+      "b": 0.22
+    },
+    "n9": {
+      "type": "empiric:sine",
+      "frequency": "n5",
+      "amplitude": "n8"
+    },
+    "n10": {
+      "type": "empiric:multiply",
+      "a": "$frequency",
+      "b": 10
+    },
+    "n11": {
+      "type": "empiric:adsr",
+      "attack": 0.002,
+      "decay": 0.1,
+      "sustain": 0,
+      "release": 0.1
+    },
+    "n12": {
+      "type": "empiric:multiply",
+      "a": "n11",
+      "b": "$velocity"
+    },
+    "n13": {
+      "type": "empiric:multiply",
+      "a": "n12",
+      "b": 0.04
+    },
+    "n14": {
+      "type": "empiric:sine",
+      "frequency": "n10",
+      "amplitude": "n13"
+    },
+    "n15": {
+      "type": "empiric:add",
+      "a": "n4",
+      "b": "n9"
+    },
+    "n16": {
+      "type": "empiric:add",
+      "a": "n15",
+      "b": "n14"
+    },
+    "n17": {
+      "type": "empiric:multiply",
+      "a": "n16",
+      "b": "n1"
+    },
+    "n18": {
+      "type": "empiric:multiply",
+      "a": "n17",
+      "b": 0.2836
+    }
+  },
+  "output": "n18",
+  "tail": 0.75
+}

@@ -1,0 +1,8 @@
+{
+  "blocks": [
+    "minecraft:iron_bars",
+    "#minecraft:fences",
+    "minecraft:scaffolding"
+  ],
+  "permeability": 0.6
+}

@@ -1,0 +1,39 @@
+{
+  "max_lifetime": 1000000,
+  "loop": true,
+  "rate": 1,
+  "count": 0,
+  "max_particles": 4,
+  "emitter_settings": {
+    "shape": {
+      "shape": "point",
+      "dimensions": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "from_surface": false
+    },
+    "particle_settings": {
+      "particle_speed": 0,
+      "base_particle_size": 0,
+      "particle_lifetime": 70,
+      "particle_lifetime_variation": 40,
+      "random_lifetime": true,
+      "initial_direction": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "particle_data": {
+    "should_collide": false,
+    "modules": []
+  }
+}
